@@ -1,0 +1,80 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: #101827; font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; color: #f4f7fb; }
+#rink { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#scorebar {
+  position: fixed; top: 8px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: stretch; justify-content: center; gap: 7px; z-index: 5;
+  width: min(1240px, 98vw);
+}
+#scorebar > * { flex: 0 0 auto; }
+.brand { display: flex; align-items: center; gap: 7px; background: rgba(13,18,32,.88); border: 2px solid #f2b13c; border-radius: 14px; padding: 5px 12px 5px 9px; }
+.brand-mark { font-size: 28px; }
+.brand h1 { font-size: 23px; letter-spacing: 3px; line-height: 1; color: #ffd166; }
+.brand p { font-size: 9px; letter-spacing: 2px; color: #bcd2ea; white-space: nowrap; }
+.team-card { display: flex; align-items: center; gap: 8px; border-radius: 14px; padding: 5px 12px; border: 2px solid rgba(255,255,255,.35); }
+.team-card.red { background: linear-gradient(135deg, #8f1219, #d9232e); }
+.team-card.teal { background: linear-gradient(135deg, #04565c, #0aa3a3); }
+.team-name { font-weight: 900; letter-spacing: 2px; font-size: 17px; }
+.team-score { font-size: 38px; font-weight: 900; line-height: 1; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+.pips { font-size: 11px; letter-spacing: 1.5px; max-width: 58px; line-height: 1.25; }
+.end-card { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; background: rgba(13,18,32,.9); border: 2px solid #7fb2e5; border-radius: 14px; padding: 4px 14px; min-width: 196px; }
+#end-label { font-size: 20px; font-weight: 900; letter-spacing: 2px; white-space: nowrap; }
+#hammer-label { font-size: 12.5px; font-weight: 800; color: #ffd166; letter-spacing: 1px; white-space: nowrap; }
+#stone-label { font-size: 10.5px; letter-spacing: 1.2px; color: #bcd2ea; white-space: nowrap; }
+.ends-table { display: flex; align-items: center; background: rgba(13,18,32,.88); border: 2px solid rgba(255,255,255,.25); border-radius: 14px; padding: 6px 12px; font-size: 13px; font-weight: 700; white-space: pre; line-height: 1.35; }
+#call-banner {
+  position: fixed; top: 84px; left: 50%; transform: translateX(-50%); z-index: 5;
+  display: flex; align-items: baseline; gap: 12px; background: rgba(13,18,32,.82);
+  border-radius: 999px; padding: 7px 20px; border: 1.5px solid rgba(255,209,102,.65); white-space: nowrap;
+}
+#call-team { font-weight: 900; letter-spacing: 2px; color: #ffd166; }
+#call-text { font-size: 21px; letter-spacing: 1.5px; }
+#call-sub { font-size: 12.5px; color: #c8d9ee; }
+#controls {
+  position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 5;
+  display: flex; align-items: center; gap: 14px; background: rgba(13,18,32,.9);
+  border: 2px solid rgba(127,178,229,.55); border-radius: 18px; padding: 10px 16px; max-width: 98vw;
+}
+.shot-buttons, .match-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+button {
+  font: inherit; font-weight: 800; letter-spacing: .6px; color: #eef4fc; cursor: pointer;
+  background: #22314e; border: 1.5px solid #4a6a96; border-radius: 10px; padding: 7px 12px; font-size: 13.5px;
+}
+button:hover { background: #2d4066; }
+button.active { background: #b8860b; border-color: #ffd166; color: #fff8e6; }
+#throw-btn { background: linear-gradient(180deg, #e63946, #b31b26); border-color: #ffb3ab; font-size: 17px; padding: 16px 20px; border-radius: 14px; }
+#throw-btn:disabled { opacity: .45; cursor: default; }
+.meter-wrap { width: 330px; }
+.meter-labels { display: flex; justify-content: space-between; font-size: 11px; font-weight: 900; letter-spacing: 1.5px; color: #bcd2ea; padding: 0 2px 3px; }
+#weight-meter {
+  position: relative; height: 22px; border-radius: 8px; overflow: hidden; border: 1.5px solid #7fb2e5;
+  background: linear-gradient(90deg, #2e7d5b 0 18%, #2f9e44 18% 38%, #e8a13a 38% 68%, #d9232e 68% 100%);
+}
+#weight-fill { position: absolute; inset: 0; background: rgba(10,14,24,.55); transform-origin: right; }
+#weight-needle { position: absolute; top: -2px; bottom: -2px; width: 5px; background: #fff; border-radius: 3px; box-shadow: 0 0 8px #fff; }
+.meter-read { display: flex; justify-content: space-between; padding-top: 4px; font-weight: 900; font-size: 13.5px; letter-spacing: 1px; }
+#curl-read { color: #ffd166; }
+#sweep-hint {
+  position: fixed; bottom: 112px; left: 50%; transform: translateX(-50%); z-index: 5; display: none;
+  background: rgba(184,134,11,.94); color: #fff8e6; font-weight: 900; letter-spacing: .8px;
+  padding: 9px 22px; border-radius: 999px; font-size: 16px; border: 2px solid #ffd166; white-space: nowrap;
+}
+#toast {
+  position: fixed; top: 38%; left: 50%; transform: translate(-50%,-50%) scale(.9); z-index: 6;
+  font-size: 54px; font-weight: 900; letter-spacing: 3px; color: #ffd166; text-align: center;
+  text-shadow: 0 4px 0 #7d1016, 0 8px 24px rgba(0,0,0,.7); opacity: 0; pointer-events: none; transition: all .25s;
+  white-space: pre-line; line-height: 1.15;
+}
+#toast.show { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+#overlay { position: fixed; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center; background: rgba(6,9,17,.45); }
+#overlay.hidden { display: none; }
+.overlay-card {
+  max-width: 640px; text-align: center; background: rgba(13,18,32,.94); border: 2.5px solid #f2b13c;
+  border-radius: 22px; padding: 30px 38px; box-shadow: 0 24px 60px rgba(0,0,0,.6);
+}
+.overlay-card h2 { font-size: 46px; letter-spacing: 4px; color: #ffd166; }
+.overlay-card p { font-size: 17px; line-height: 1.5; color: #dbe8f7; margin: 12px 0 16px; }
+.how { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px; }
+.how span { background: #22314e; border: 1px solid #4a6a96; border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 14px; }
+#overlay-btn { font-size: 19px; padding: 13px 34px; background: linear-gradient(180deg, #e63946, #b31b26); border-color: #ffb3ab; border-radius: 14px; }
+@media (max-width: 980px) { .ends-table, .brand p { display: none; } .meter-wrap { width: 210px; } #call-sub { display: none; } }

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAWAH — Crater Curling 3D</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="rink"></canvas>
+
+<header id="scorebar">
+  <div class="brand"><span class="brand-mark">🌋</span><div><h1>KAWAH</h1><p>CRATER CURLING · 3D</p></div></div>
+  <div class="team-card red"><span class="team-name">MERAH</span><span class="team-score" id="score-red">0</span><span class="pips" id="pips-red"></span></div>
+  <div class="end-card"><span id="end-label">END 1 / 4</span><span id="hammer-label">🔨 HAMMER · MERAH</span><span id="stone-label">STONE 1 OF 16</span></div>
+  <div class="team-card teal"><span class="team-name">TOSKA</span><span class="team-score" id="score-teal">0</span><span class="pips" id="pips-teal"></span></div>
+  <div class="ends-table" id="ends-table"></div>
+</header>
+
+<div id="call-banner"><span id="call-team">MERAH</span><strong id="call-text">DRAW TO THE BUTTON</strong><span id="call-sub">aim with the mouse · W/S weight · A/D turn · click to deliver</span></div>
+
+<section id="controls">
+  <div class="shot-buttons">
+    <button data-call="GUARD">🛡 GUARD</button>
+    <button data-call="DRAW" class="active">🎯 DRAW</button>
+    <button data-call="HIT">💥 TAKEOUT</button>
+    <button data-call="PEEL">🧹 PEEL</button>
+  </div>
+  <div class="meter-wrap">
+    <div class="meter-labels"><span>GUARD</span><span>DRAW</span><span>HIT</span><span>PEEL</span></div>
+    <div id="weight-meter"><div id="weight-fill"></div><div id="weight-needle"></div></div>
+    <div class="meter-read"><span id="weight-read">DRAW WEIGHT</span><span id="curl-read">TURN ⟳ IN</span></div>
+  </div>
+  <button id="throw-btn">DELIVER STONE ⏎</button>
+  <div class="match-buttons">
+    <button id="mode-btn">VS AI · KLUB</button>
+    <button id="ends-btn">4 ENDS</button>
+    <button id="camera-btn">🎥 HOUSE CAM</button>
+    <button id="restart-btn">↻ NEW MATCH</button>
+  </div>
+</section>
+
+<div id="sweep-hint">🧹 SWEEP! Wiggle the mouse or hold SPACE — brushing straightens the curl and carries the stone</div>
+<div id="toast"></div>
+
+<div id="overlay">
+  <div class="overlay-card">
+    <h2 id="overlay-title">🌋 KAWAH</h2>
+    <p id="overlay-text">Curling on a crater lake at dawn. Eight stones a side, hammer to the last stone, guards protected early, and every sweep polishes a lane the next stone must read.</p>
+    <div class="how">
+      <span>🖱 Aim</span><span>W/S weight</span><span>A/D turn</span><span>Click deliver</span><span>🧹 Wiggle / SPACE sweep</span>
+    </div>
+    <button id="overlay-btn">START END 1</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
