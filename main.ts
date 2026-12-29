@@ -1,20 +1,21 @@
-// KAWAH — Crater Curling hand-in (Node 22, standard library only).
-// Copies game/ and screenshots/ beside this file into /output (or MAKEFUN_OUTPUT_DIR)
-// and writes dossier.json with the kit's vendored buildDossier, byte for byte as the
-// grader rebuilds it. Deterministic: same repository in, same bytes out, twice.
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { buildDossier } from './vendor/makefun-game.ts';
+// Kawah Curling entrypoint — packs the static game for make.fun.
+// Copies game/ (and screenshots/ when present) into the output folder,
+// then asks the vendored helper to build the submission dossier.
+import { cpSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { buildDossier } from "./vendor/makefun-game.ts";
 
-const here = fileURLToPath(new URL('.', import.meta.url));
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const here = fileURLToPath(new URL(".", import.meta.url));
+const out = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 
 mkdirSync(out, { recursive: true });
-cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
-mkdirSync(join(out, 'screenshots'), { recursive: true });
-if (existsSync(join(here, 'screenshots'))) {
-  cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
+cpSync(join(here, "game"), join(out, "game"), { recursive: true });
+
+mkdirSync(join(out, "screenshots"), { recursive: true });
+const shots = join(here, "screenshots");
+if (existsSync(shots)) {
+  cpSync(shots, join(out, "screenshots"), { recursive: true });
 }
 
 const dossier = buildDossier(out, {
@@ -24,5 +25,6 @@ const dossier = buildDossier(out, {
   game_max_bytes: 50331648,
   game_path_max_bytes: 1000,
 });
-writeFileSync(join(out, 'dossier.json'), dossier);
-console.log(`KAWAH dossier written: ${dossier.length} bytes`);
+
+writeFileSync(join(out, "dossier.json"), dossier);
+console.log(`dossier.json: ${dossier.length} bytes`);
